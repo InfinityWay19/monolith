@@ -1,0 +1,13 @@
+controller:
+  hostPort:
+    enabled: true
+  nodeSelector:
+    ingress-ready: "true"
+  service:
+    type: NodePort
+  config:
+    ssl-redirect: "false"
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Equal"
+      effect: "NoSchedule"
