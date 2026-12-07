@@ -4,6 +4,6 @@ resource "helm_release" "vault" {
   chart      = "vault"
   namespace  = kubernetes_namespace_v1.namespaces["vault"].metadata[0].name
   version    = "0.29.1"
-  values     = [file("${path.module}/values/vault.yml")]
+  values     = [trimspace(file("${path.module}/values/vault.yml"))]
   wait       = false
 }
